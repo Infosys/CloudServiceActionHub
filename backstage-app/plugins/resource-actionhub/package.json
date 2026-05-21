@@ -1,10 +1,9 @@
 {
   "name": "@infosys_ltd/resource-actionhub",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Backstage frontend plugin for discovering and managing cloud resources through Resource ActionHub.",
   "author": "Infosys",
   "license": "Apache-2.0",
-  "private": true,
   "main": "src/index.ts",
   "types": "src/index.ts",
   "exports": {
@@ -24,6 +23,7 @@
   },
   "publishConfig": {
     "access": "public",
+    "registry": "https://registry.npmjs.org",
     "main": "dist/index.esm.js",
     "types": "dist/index.d.ts"
   },
