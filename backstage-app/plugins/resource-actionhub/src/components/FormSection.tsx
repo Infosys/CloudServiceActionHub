@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Box, Button, CircularProgress, FormControl, InputLabel, MenuItem, Select, TextField, InputAdornment } from '@material-ui/core';
 import { Autocomplete } from '@material-ui/lab';
-import { useApi, discoveryApiRef, identityApiRef } from '@backstage/core-plugin-api';
+import { useApi, discoveryApiRef, identityApiRef, fetchApiRef } from '@backstage/core-plugin-api';
 import { IconButton, Menu, Snackbar, Tooltip } from '@material-ui/core';
 import MoreVertIcon from '@material-ui/icons/MoreVert';
 import { makeStyles } from '@material-ui/core/styles';
@@ -13,6 +13,7 @@ import RefreshIcon from '@material-ui/icons/Refresh';
 export function FormSection() {
   const identityApi = useApi(identityApiRef);
   const discoveryApi = useApi(discoveryApiRef);
+  const fetchApi = useApi(fetchApiRef);
 
   // Form state variables
   const [provider, setProvider] = useState('');
@@ -111,23 +112,26 @@ export function FormSection() {
       }
       const backendUrl = await discoveryApi.getBaseUrl('resource-actionhub');
 
-      const response = await fetch(`${backendUrl}/getAllAwsRegions`, {
+      const response = await fetchApi.fetch(`${backendUrl}/getAllAwsRegions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
       });
 
       if (!response.ok) {
-        throw new Error(`Failed to fetch AWS regions: ${response.status}`);
+        const body = await response.json().catch(() => ({}));
+        setError(body?.error ?? `Failed to fetch AWS regions: ${response.status}`);
+        return [];
       }
 
       const regionData = await response.json();
       setAllRegions(regionData);
 
       return [];
-    } catch (_err) {
+    } catch (err: any) {
+      setError(err?.message ?? 'Failed to fetch AWS regions');
       return [];
     }
-  }, [discoveryApi]);
+  }, [discoveryApi, fetchApi]);
 
   // Effect to fetch project IDs when account is selected
   useEffect(() => {
@@ -212,7 +216,7 @@ export function FormSection() {
       if (provider === 'GCP') payload.project = project
 
       // Call backend API to fetch resources
-      const resp = await fetch(`${backendUrl}/resources`, {
+      const resp = await fetchApi.fetch(`${backendUrl}/resources`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -282,7 +286,7 @@ export function FormSection() {
         };
         const actionEndpoint = getActionEndpoint();
 
-        const resp = await fetch(`${backendUrl}/${actionEndpoint}`, {
+        const resp = await fetchApi.fetch(`${backendUrl}/${actionEndpoint}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),

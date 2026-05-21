@@ -27,26 +27,6 @@ export const resourceActionhubPlugin = createBackendPlugin({
           path: '/health',
           allow: 'unauthenticated'
         });
-        httpRouter.addAuthPolicy({
-          path: '/resources',
-          allow: 'unauthenticated'
-        });
-        httpRouter.addAuthPolicy({
-          path: '/ec2-action',
-          allow: 'unauthenticated'
-        });
-        httpRouter.addAuthPolicy({
-          path: '/rds-action',
-          allow: 'unauthenticated'
-        });
-        httpRouter.addAuthPolicy({
-          path: '/gcp-action',
-          allow: 'unauthenticated'
-        });
-         httpRouter.addAuthPolicy({
-          path: '/getAllAwsRegions',
-          allow: 'unauthenticated'
-        });
 
         // Create and mount the router
         const router = await createRouter({

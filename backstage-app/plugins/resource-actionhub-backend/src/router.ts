@@ -68,7 +68,7 @@ export async function createRouter(
   // Main endpoint to fetch cloud resources: POST /api/resource-actionhub/resources
   router.post('/resources', async (req, res) => {
     try {
-      // const credentials = await httpAuth.credentials(req as any);
+      await options.httpAuth.credentials(req, { allow: ['user', 'service'] });
       const requestData: ResourceExplorerRequest = req.body;
       validateRequest(requestData, 'resources');
 
@@ -102,7 +102,7 @@ export async function createRouter(
 
   router.post('/ec2-action', async (req, res) => {
   try {
-    // const credentials = await httpAuth.credentials(req as any);
+    await options.httpAuth.credentials(req, { allow: ['user', 'service'] });
     const requestData: ResourceExplorerRequest = req.body;
     validateRequest(requestData, "ec2-action");
 
@@ -134,14 +134,17 @@ export async function createRouter(
   }
 });
 
-  router.post('/getAllAwsRegions', async (_req, res) => {
+  router.post('/getAllAwsRegions', async (req, res) => {
     try {
+      await options.httpAuth.credentials(req, { allow: ['user', 'service'] });
       const awsConfig = apiConfig?.aws || {};
       const awsRegion = awsConfig.region || 'us-east-1';
 
       if (!awsConfig.accessKeyId || !awsConfig.secretAccessKey) {
-        logger.warn('AWS credentials not configured, returning empty regions list');
-        return res.json([]);
+        return res.status(500).json({
+          success: false,
+          error: 'AWS credentials are not configured. Please set AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY environment variables.',
+        });
       }
 
       const client = new EC2Client({
@@ -182,7 +185,7 @@ export async function createRouter(
 
   router.post('/rds-action', async (req, res) => {
   try {
-    // const credentials = await httpAuth.credentials(req as any);
+    await options.httpAuth.credentials(req, { allow: ['user', 'service'] });
     const requestData: ResourceExplorerRequest = req.body;
     validateRequest(requestData, "rds-action");
 
@@ -217,7 +220,7 @@ export async function createRouter(
   // New GCP Compute Engine action endpoint
   router.post('/gcp-action', async (req, res) => {
     try {
-      // const credentials = await httpAuth.credentials(req as any);
+      await options.httpAuth.credentials(req, { allow: ['user', 'service'] });
       const requestData: ResourceExplorerRequest = req.body;
       validateRequest(requestData, "gcp-action");
 
@@ -358,11 +361,7 @@ async function fetchAwsEc2Instances(
     // Handle AWS auth/region errors gracefully - return empty results instead of error
     const errorName = error?.name || '';
     if (errorName === 'AuthFailure' || errorName === 'RequestExpired' || errorName === 'InvalidClientTokenId') {
-      logger.warn(`AWS credential/region issue for region ${request.region}, returning empty results`);
-      return {
-        success: true,
-        data: [],
-      };
+      throw new Error(`AWS credential error for region ${request.region}: ${error?.message || errorName}`);
     }
     throw error;
   }
