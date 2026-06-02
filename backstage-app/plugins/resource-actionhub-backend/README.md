@@ -1,6 +1,6 @@
-# Resource ActionHub Plugin for Backstage
+# Cloud Service ActionHub for Backstage
 
-The Resource ActionHub Plugin for Backstage helps teams discover and operate cloud resources directly from Backstage.
+The Cloud Service ActionHub for Backstage helps teams discover and operate cloud resources directly from Backstage.
 It currently supports AWS EC2 instance listing and actions (`start`, `stop`, `reboot`).
 
 ## Installation
