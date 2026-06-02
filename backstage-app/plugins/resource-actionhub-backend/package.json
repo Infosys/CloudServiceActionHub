@@ -1,6 +1,6 @@
 {
   "name": "@infosys_ltd/resource-actionhub-backend",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Backstage frontend plugin for discovering and managing cloud resources through Resource ActionHub.",
   "license": "Apache-2.0",
   "main": "src/index.ts",
