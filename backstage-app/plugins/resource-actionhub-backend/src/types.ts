@@ -1,5 +1,5 @@
 /**
- * Cloud Reseorce Action Hub Backend Plugin - Type Definitions
+ * Cloud Resource Action Hub Backend Plugin - Type Definitions
  * @packageDocumentation
  */
 
