@@ -35,7 +35,7 @@ export async function createRouter(
   // Validate that plugin configuration exists
   if (!pluginConfig) {
     logger.warn(
-      'Cloud Reseorce Action Hub plugin configuration is missing. ' +
+      'Cloud Resource Action Hub plugin configuration is missing. ' +
       'Please add the "resource-actionhub" section to your app-config.yaml file. ' +
       'Plugin will start but routes will return errors until configured.'
     );
@@ -55,7 +55,7 @@ export async function createRouter(
     },
   };
 
-  logger.info('Cloud Reseorce Action Hub plugin configured successfully');
+  logger.info('Cloud Resource Action Hub plugin configured successfully');
   // Make apiConfig globally accessible for handler functions
   (globalThis as any).apiConfig = apiConfig;
 

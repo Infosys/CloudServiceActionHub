@@ -4,7 +4,7 @@ import { Header } from '@backstage/core-components';
 
 export const ResourceActionHubPage = () => (
   <Page themeId="tool">
-    <Header title="Cloud Reseorce Action Hub" />
+    <Header title="Cloud Resource Action Hub" />
     <Content>
       <FormSection />
     </Content>
